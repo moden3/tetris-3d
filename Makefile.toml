@@ -1,0 +1,32 @@
+[env]
+default_server_port = 8080
+
+[config]
+default_to_workspace = false
+skip_core_tasks = true
+
+[tasks.build]
+description = "Build the project for WASM"
+command = "wasm-pack"
+args = ["build", "--target", "web"]
+
+[tasks.serve]
+description = "Start a local server to host the WASM app"
+dependencies = ["build"]
+command = "python"
+args = ["-m", "http.server", "${default_server_port}"]
+
+[tasks.test]
+description = "Run rust tests"
+command = "cargo"
+args = ["test"]
+
+[tasks.clean]
+description = "Clean build artifacts"
+command = "cargo"
+args = ["clean"]
+dependencies = ["clean-pkg"]
+
+[tasks.clean-pkg]
+command = "rm"
+args = ["-rf", "pkg"]
